@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title></title>
+        <link href="../main.css" rel="stylesheet">
+    </head>
+    <body>
+        <textarea id="md-input" rows="10" cols="50">Enter text here ;P (This isn't technically the official site, yes I can use goofy emoticons)</textarea>
+        <div class="screen" id="html-output"></div>
+        <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js"></script>
+        <script>
+            const input = document.getElementById('md-input');
+            const output = document.getElementById('html-output');
+
+            const render = () => {
+                output.innerHTML = DOMPurify.sanitize(marked.parse(input.value)); //marked is a cool zero-dependency library you can use for these kinds of things. DOMPurify is used for safety reasons.
+            };
+            render();
+            input.addEventListener("input", render);
+        </script>
+
+        <button id="downloadBtn" type="button">Download HTML</button>
+
+        <script>
+            document.getElementById('downloadBtn').addEventListener('click', () => {
+            const htmlContent = `
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title></title>
+        <link href="../../main.css" rel="stylesheet">
+    </head>
+    <body>
+        <div class="nav">
+            <nav>
+               <ul>
+                    <li>
+                        <div class="navitm">
+                            <a href="../../archive.html">Back to Archive</a>
+                        </div>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+        <div class="screen" style="margin-top: 100px">
+            ${output.innerHTML}
+        </div>
+    </body>
+</html>`
+;
+
+    // 1. Create a Blob with the HTML content
+    const blob = new Blob([htmlContent], { type: 'text/html' });
+    const url = URL.createObjectURL(blob);
+
+    // 2. Create a temporary link and trigger the download
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'index.html';
+    document.body.appendChild(a);
+    a.click();
+
+    // 3. Clean up
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  });
+</script>
+    </body>
+</html>
+
