@@ -62,7 +62,11 @@ document.addEventListener("DOMContentLoaded", async () => {
             const br = document.createElement("br");
             section.appendChild(br);
         }
-
+        let pdflink = document.createElement("a");
+        pdflink.href = `.${pubFolder}/edition.pdf`;
+        pdflink.textContent = "Download PDF of Full Edition";
+        console.log(pdflink);
+        section.appendChild(pdflink);
         // Finally, append the fully constructed section to the container once
         container.appendChild(section);
     }
