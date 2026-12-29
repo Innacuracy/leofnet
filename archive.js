@@ -1,12 +1,11 @@
 document.addEventListener("DOMContentLoaded", async () => {
-    const foundingyear = 2026;
-    let year = new Date.getFullYear();
-    let volumeNumber = year - foundingyear
+    const foundingYear = 2025;
+    let year = new Date().getFullYear();
+    let volumeNumber = year - foundingYear
     const container = document.getElementById("archive-container");
     const totalPublications = 12;
     const repopath = "https:/citric-ml.github.io/leofnet";
     const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-    const foundingYear = 2026
     // Loop through publications
     for (let g = 1; g <= volumeNumber; g++) {
         const volumeSection = document.createElement("div");
@@ -55,14 +54,14 @@ document.addEventListener("DOMContentLoaded", async () => {
             // Loop to create buttons
             for (let j = 1; j <= numitm; j++) {
                 const button = document.createElement("a");
-                const itmlink = lines[j+1];
+                const itmlink = lines[j+2];
                 const fullLink = `.${pubFolder}/${itmlink}`;
                 console.log(fullLink)
                 console.log(itmlink)
                 button.href = `${fullLink}`;
                 
                 // Use fallback text if lines failed to fetch
-                button.textContent = lines[j + 1]
+                button.textContent = lines[j+2]
                     .replaceAll('.html', '')
                     .replaceAll('-', '')
                     .replaceAll('_', ' ') || `Article No. ${j}`;
@@ -75,7 +74,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             }
             if (pdf === "hasPDF") {
                 let pdflink = document.createElement("a");
-                pdflink.href = `.${pubFolder}/Leoffen_Monthly_Edition:volume${g}_issue${x}.pdf`;
+                pdflink.href = `.${pubFolder}/issue${x}.pdf`;
                 pdflink.textContent = "Download PDF of Full Edition";
                 console.log(pdflink);
                 section.appendChild(pdflink);
