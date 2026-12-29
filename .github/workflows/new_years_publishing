@@ -1,0 +1,30 @@
+name: Scheduled New Year Deploy
+on:
+  # No 'push' trigger here—pushes will NOT deploy immediately
+  workflow_dispatch:
+  schedule:
+    - cron: '0 5 1 1 *' # 00:00 EST on Jan 1
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    steps:
+      - name: Checkout the staged branch
+        uses: actions/checkout@v4
+        with:
+          ref: 'new-year' # Pulls your staged changes instead of main
+
+      # Add your build steps here (e.g., npm run build, hugo, jekyll)
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: './_site' # Change to your build output folder (e.g., ./dist or .)
+
+      - name: Deploy to GitHub Pages
+        uses: actions/deploy-pages@v4
+
